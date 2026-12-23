@@ -24,11 +24,11 @@ for ax, q in zip(axes, [0.1, 0.2]):
         ax.errorbar(sub['mean'], y, xerr=1.96 * sub['sem'], fmt='o', ms=5, color=c, ecolor=c, elinewidth=1,
                     capsize=0, label=lab, mec='white', mew=1)
     ax.axvline(q, color=TXT, lw=1, ls='--')
-    ax.text(q, 1.0, f' target {q}', color=TXT, fontsize=8, va='bottom', transform=ax.get_xaxis_transform())
     ax.set_xlim(0, 0.7)
     ax.grid(axis='x', color=GRID, lw=0.8)
     ax.set_xlabel('FDR against the completed hull')
-    ax.set_title(f'Target FDR {int(q*100)}%', fontsize=9, color=TXT, loc='left', pad=14)
+    panel = 'ab'[[0.1, 0.2].index(q)]
+    ax.set_title(f'({panel}) Target FDR {int(q*100)}%', fontsize=9, color=TXT, loc='left', pad=6)
 axes[0].set_yticks(range(len(order)), [NAMES[m] for m in order])
 axes[0].invert_yaxis()
 h, l = axes[0].get_legend_handles_labels()
